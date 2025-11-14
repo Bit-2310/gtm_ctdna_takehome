@@ -1,0 +1,15 @@
+name: gtm_ctdna
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - python=3.10
+  - sra-tools
+  - fastqc
+  - multiqc
+  - bwa
+  - samtools
+  - bcftools
+  - pandas
+  - numpy
+  - jupyterlab

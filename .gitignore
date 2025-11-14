@@ -1,0 +1,12 @@
+data/fastq/
+data/reference/
+results/alignment/
+results/qc/
+*.fastq
+*.fastq.gz
+*.bam
+*.bam.bai
+*.sam
+*.vcf
+*.vcf.gz
+.ipynb_checkpoints/
