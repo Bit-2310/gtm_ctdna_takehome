@@ -1,12 +1,38 @@
+# Ignore raw FASTQ data
 data/fastq/
+notebooks/data/fastq/
+
+# Ignore reference genome binaries
 data/reference/
-results/alignment/
-results/qc/
-*.fastq
-*.fastq.gz
-*.bam
-*.bam.bai
-*.sam
-*.vcf
-*.vcf.gz
+notebooks/data/reference/
+
+# Keep only environment.yml and small metadata
+!environment.yml
+
+# Ignore BAM files and indexes
+notebooks/results/alignment/*.bam
+notebooks/results/alignment/*.bam.bai
+
+# Ignore MultiQC generated folders
+notebooks/results/qc/multiqc_data/
+notebooks/results/qc/*.zip
+notebooks/results/qc/*fastqc.html
+
+# Ignore results directory (safe)
+results/
+
+# Python + editor ignores
+__pycache__/
+*.pyc
 .ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# Large files downloaded during workflow
+*.fasta
+*.fasta.*
+*.dict
+*.fa
+*.fa.*
+*.gz
+*.zip
