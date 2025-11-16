@@ -1,38 +1,68 @@
-# Ignore raw FASTQ data
+############################################
+# RAW DATA (DO NOT COMMIT)
+############################################
 data/fastq/
-notebooks/data/fastq/
-
-# Ignore reference genome binaries
 data/reference/
+
+# Ignore raw FASTQs inside notebooks folder if present
+notebooks/data/fastq/
 notebooks/data/reference/
 
-# Keep only environment.yml and small metadata
+############################################
+# ALIGNMENT OUTPUT (LARGE FILES)
+############################################
+results/alignment/*.bam
+results/alignment/*.bam.bai
+
+############################################
+# QC ARTIFACTS (KEEP ONLY THE HTML REPORT)
+############################################
+results/qc/multiqc_data/
+results/qc/*fastqc.zip
+results/qc/*fastqc.html
+!results/qc/multiqc_report.html   # KEEP MultiQC report
+
+############################################
+# RESULTS TO KEEP
+############################################
+!results/figs/
+!results/figs/*.png
+!results/kras_variants.json
+!results/variants/
+!results/variants/*.csv
+
+############################################
+# NOTEBOOKS (ALWAYS KEEP)
+############################################
+!notebooks/
+!notebooks/*.ipynb
+!notebooks/data/runinfo.csv
+
+############################################
+# ROOT DOCUMENTATION
+############################################
+!README.md
+!REPORT.md
 !environment.yml
+!assets/
+!assets/*.png
 
-# Ignore BAM files and indexes
-notebooks/results/alignment/*.bam
-notebooks/results/alignment/*.bam.bai
-
-# Ignore MultiQC generated folders
-notebooks/results/qc/multiqc_data/
-notebooks/results/qc/*.zip
-notebooks/results/qc/*fastqc.html
-
-# Ignore results directory (safe)
-results/
-
-# Python + editor ignores
+############################################
+# PYTHON / EDITOR / OS JUNK
+############################################
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .vscode/
 .DS_Store
 
-# Large files downloaded during workflow
+############################################
+# LARGE GENOME FILES (JUST TO BE SAFE)
+############################################
 *.fasta
 *.fasta.*
-*.dict
 *.fa
 *.fa.*
+*.dict
 *.gz
 *.zip
