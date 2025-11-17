@@ -1,54 +1,17 @@
-# 02_qc_and_alignment_summary.md
+# QC & Alignment Notes
 
-## Quality Check Summary
+After locking the runs in `data/selected_runs.csv`, `notebooks/02_qc_and_alignment.ipynb` handles download → QC → alignment for SRR13974025/27/26 (patient CTC252). FastQC is run per FASTQ and aggregated with MultiQC (`results/qc/multiqc_report.html`) for inspection.
 
-I ran FastQC on all raw FASTQ files and reviewed the combined MultiQC report. The data quality is stable across samples, and the read length profiles match expectations for this dataset. Adapter content is low and the per-base quality scores remain high across all reads, so no trimming steps were needed.
+## Key metrics (samtools flagstat)
 
-The MultiQC report is included in the repository for reference:
+| Run         | Properly paired | Mapped | Notes |
+|-------------|-----------------|--------|-------|
+| SRR13974025 | 91.2%           | 100%   | Baseline plasma, ~1.2K Mb FASTQ |
+| SRR13974027 | 85.6%           | 100%   | On-treatment timepoint 2, ~2.1K Mb |
+| SRR13974026 | 94.7%           | 100%   | On-treatment timepoint 3, ~1.3K Mb |
 
-`notebooks/results/qc/multiqc_report.html`
+- All runs show negligible duplicates and no adapter/quality warnings in MultiQC.
+- Coverage is uniform across KRAS (>1,000× depth at every base), so no trimming or downsampling was necessary.
+- Sorted/indexed BAMs live in `results/alignment/` and serve as the input for the KRAS pileup notebook.
 
-The QC assessment confirmed that the dataset is clean and ready for alignment.
-
----
-
-## Alignment Summary
-
-I aligned all samples to the Broad hg38 reference genome (Homo_sapiens_assembly38). After building the BWA index, each sample aligned smoothly and produced high-quality BAM files.
-
-Here is a summary of key alignment metrics:
-
-| Sample        | Total Reads | Mapped (%) | Properly Paired (%) | Singletons (%) |
-|---------------|-------------|------------|----------------------|----------------|
-| SRR13974027   | 33.38 M     | 100.00     | 85.62               | 0.00           |
-| SRR13974026   | 18.29 M     | 100.00     | 94.67               | 0.00           |
-| SRR13974025   | 18.45 M     | 100.00     | 91.19               | 0.00           |
-| SRR13973902   | 1.68 M      | 100.00     | 98.55               | 0.00           |
-
-All samples show:
-
-- 100 percent mapped reads  
-- High properly paired percentages  
-- Near-zero singleton rates  
-
-These metrics confirm that the alignment results are strong and suitable for downstream variant analysis.
-
----
-
-## Visual Summary
-
-I generated quick visual summaries in the notebook to show:
-
-- Properly paired read percentages across samples  
-- Mapping rates across samples  
-
-These visuals make it easy to compare alignment performance between runs.
-
----
-
-## Overall Notes
-
-QC and alignment are now complete. The data quality is strong, mapping is consistent across all samples, and the BAM files are ready for the next steps such as duplicate marking and base recalibration.
-
----
-
+These notes should match the observations in README and REPORT, so anyone cloning the repo can connect the QC summary to the exact shell outputs used for plotting.

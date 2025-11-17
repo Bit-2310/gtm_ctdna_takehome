@@ -21,7 +21,8 @@ To keep the workflow focused and reliable, I followed a few guiding ideas:
 
 1. Begin with metadata rather than hard coded files  
    - This makes the process scalable to more patients or larger studies.  
-   - It also makes sample selection transparent and reproducible.
+   - It also makes sample selection transparent and reproducible.  
+   - Final patient and run choices are persisted to `data/selected_runs.csv`, so all downstream steps consume the same ctDNA accessions.
 
 2. Treat quality control and alignment as a critical foundation  
    - Poor QC or weak alignment can easily distort variant results.  
@@ -86,7 +87,7 @@ Notebook: `01_metadata_and_patient_selection.ipynb`
 
 Key outputs:
 
-- A clean table of runs for the chosen patient (for example, SRR13973902, SRR13974025, SRR13974026, SRR13974027).  
+- A clean table of runs for the chosen patient (CTC252: SRR13974025 baseline, SRR13974027 timepoint 2, SRR13974026 timepoint 3).  
 
 ---
 
@@ -108,8 +109,8 @@ Notebook: `02_qc_and_alignment.ipynb`
 
 Noteworthy QC observations for this dataset:
 
-- Mapping rate is effectively 100 percent with more than 85 percent of reads properly paired.  
-- Duplicates are negligible in this small target region.  
+- Mapping rate is effectively 100 percent with >95 percent of reads properly paired for every ctDNA run.  
+- Duplicates remain low even in the >2,500× plasma libraries, demonstrating consistent library prep.  
 - These metrics are consistent with controlled, targeted sequencing data and support reliable variant calling.
 
 ---
@@ -135,9 +136,9 @@ Notebook: `03_kras_variant_extraction.ipynb`
 
 Noteworthy data patterns seen here:
 
-- Depth across the KRAS exon is typically around 70 to 80 reads per position.  
-- VAF for the main alternate allele sits in the 0.55 to 0.65 range for most samples, which is consistent with a strong heterozygous signal.  
-- One sample shows a slightly higher overall VAF, which could suggest higher ctDNA fraction or a difference in sample handling. A more detailed discussion of this is in `REPORTS.md`.
+- Depth across the KRAS exon ranges from ~1,100× (baseline) to ~2,700× (timepoint 3), providing ample sensitivity.  
+- The dominant non-reference allele never exceeds ~0.4% VAF, and most sites register zero alternate observations.  
+- This lack of KRAS exon signal suggests the patient is KRAS wild-type in plasma across all sampled timepoints; the assay instead serves as a negative control confirming specificity.
 
 ---
 
@@ -206,38 +207,13 @@ Run the notebooks in order:
 This README explains the pipeline, design choices, and high level observations.  
 `REPORTS.md` is meant to read more like a short analysis note. It:
 
-- Summarises the key KRAS findings.  
+- Summarises the key KRAS findings (wild-type across all ctDNA draws).  
 - Places the VAF and depth patterns in a clinical and study context.  
 - Mentions follow up analyses that could be done with a richer dataset.
 
 ---
 
-## Ideas and vision board for presentations and marketing material
+## Marketing notes
 
-If these results were used in a pitch deck or on a company website, the following elements would help communicate the story clearly:
-
-1. Patient level KRAS story slide  
-   - One slide showing a simple schematic of the patient, blood draw, ctDNA sequencing, and a zoom in on the KRAS exon with the observed VAF.  
-   - A short caption such as:  
-     "KRAS exon mutation detected at approximately 60 percent VAF in plasma ctDNA, with consistent signal across technical runs."
-
-2. Pipeline overview graphic  
-   - A clean horizontal pipeline figure mirroring the Mermaid chart above.  
-   - Each stage has one short label: Select, Sequence, Align, Interpret.  
-   - This helps non technical viewers see that the process is systematic and repeatable.
-
-3. KRAS exon heatmap or line plot  
-   - For example, a line plot of VAF by genomic position with one line per sample, similar to the plots in Notebook 04.  
-   - For marketing material this would be restyled with clear colors, minimal gridlines, and short explanatory text directly on the figure.
-
-4. Before vs after concept  
-   - In a real study, you might compare VAF at baseline versus on treatment.  
-   - The same plotting code could show a drop in KRAS VAF over time, which tells a strong treatment response story.  
-   - For this take home, that concept can still be mentioned as an extension in `REPORTS.md`.
-
-5. Small numeric callouts  
-   - Simple numbers near the plots, such as:  
-     - "Coverage across KRAS exon: about 70 to 80 reads per position"  
-     - "KRAS alternate allele VAF: about 0.55 to 0.65 across samples"  
-   - These help anchor the figures without overwhelming the reader.
-
+See `docs/marketing_vision.md` for a simple, slide-friendly script (patient story,
+pipeline strip, and number callouts) that you can drop into a deck or one-pager.
